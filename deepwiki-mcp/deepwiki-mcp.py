@@ -5,6 +5,8 @@ from mcp import ClientSession
 from mcp.client.streamable_http import streamable_http_client
 
 URL = "https://mcp.deepwiki.com/mcp"
+REPO = "modelcontextprotocol/python-sdk"
+QUESTION = "What transports does this SDK support?"
 
 
 async def main():
@@ -19,10 +21,20 @@ async def main():
                 print(tool.description)
                 print(json.dumps(tool.input_schema, indent=2))
 
+            result = await session.call_tool(
+                "ask_wiki_question",
+                {"repoName": REPO, "question": QUESTION},
+            )
+
+            print(f"\n{REPO} -- {QUESTION}\n")
+            for block in result.content:
+                print(block.text)
+
 
 
 # interactive, use this:
 #await main()
 
 # run from terminal, use this
-#asyncio.run(main())
+if __name__ == "__main__":
+    asyncio.run(main())
