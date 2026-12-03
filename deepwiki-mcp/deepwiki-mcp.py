@@ -4,6 +4,9 @@ import json
 from mcp import ClientSession
 from mcp.client.streamable_http import streamable_http_client
 
+## To USE: cd ~/code/mcp_project/deepwiki-mcp
+## .venv/bin/python deepwiki-mcp.py
+
 URL = "https://mcp.deepwiki.com/mcp"
 REPO = "modelcontextprotocol/python-sdk"
 QUESTION = "What transports does this SDK support?"
