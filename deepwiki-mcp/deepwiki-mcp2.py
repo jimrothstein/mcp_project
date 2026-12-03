@@ -1,9 +1,31 @@
+"""List tools from the DeepWiki MCP server (mcp SDK >= 2.x, 'Client' API).
+
+Interactive (IPython / VS Code Interactive):
+    await main()
+
+Terminal:
+    python deepwiki-mcp2.py
+"""
+
 import asyncio
+import sys
+
 from mcp import Client
+from mcp.shared.exceptions import MCPError
 
-async def main():
-    async with Client("https://mcp.deepwiki.com/mcp") as client:
-        tools = await client.list_tools()
-        print([t.name for t in tools.tools])
+URL = "https://mcp.deepwiki.com/mcp"
 
-asyncio.run(main())
+
+async def main() -> None:
+    async with Client(URL, read_timeout_seconds=30) as client:
+        result = await client.list_tools()
+        for tool in result.tools:
+            print(tool.name)
+
+
+if __name__ == "__main__":
+    try:
+        asyncio.run(main())
+    except (MCPError, OSError) as exc:
+        print(f"error: {exc}", file=sys.stderr)
+        raise SystemExit(1) from exc
