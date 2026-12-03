@@ -1,5 +1,6 @@
 #  version 1
 # Purpose:  understand steps in mcp with remote server.
+# deepwiki.com is a collection of apis.  
 import asyncio
 import json
 
@@ -11,7 +12,8 @@ from mcp.client.streamable_http import streamable_http_client
 
 URL = "https://mcp.deepwiki.com/mcp"
 REPO = "modelcontextprotocol/python-sdk"
-QUESTION = "What transports does this SDK support?"
+#QUESTION = "What transports does this SDK support?"
+QUESTION = "Tell me something about Creating FastMCP server (one sentence is enough)."
 
 
 async def main():
@@ -21,11 +23,12 @@ async def main():
 
             result = await session.list_tools()
 
-            for tool in result.tools:
-                print(f"\nTool: {tool.name}")
-                print(tool.description)
-                print(json.dumps(tool.input_schema, indent=2))
+            #for tool in result.tools:
+                #print(f"\nTool: {tool.name}")
+                #print(tool.description)
+                #print(json.dumps(tool.input_schema, indent=2))
 
+            # now ask question
             result = await session.call_tool(
                 "ask_wiki_question",
                 {"repoName": REPO, "question": QUESTION},
