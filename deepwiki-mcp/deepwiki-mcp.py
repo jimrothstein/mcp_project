@@ -1,3 +1,5 @@
+#  version 1
+# Purpose:  understand steps in mcp with remote server.
 import asyncio
 import json
 
