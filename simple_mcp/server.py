@@ -1,6 +1,8 @@
 # To run: uv run mcp dev server.py 
-# server.py
-# creates one mcp tool, one resource, one prompt ("add")
+# server.py only (no client)
+# creates one mcp tool ("add"), one resource, one prompt ("summarize")
+
+# To be useful:  need client or use mcp inspector (also client)
 
 from mcp.server import MCPServer
 
