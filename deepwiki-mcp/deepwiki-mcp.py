@@ -2,7 +2,7 @@
 # Purpose:  understand steps in mcp with remote server.
 # deepwiki.com is a collection of apis.  
 import asyncio
-import json
+# import json
 
 from mcp import ClientSession
 from mcp.client.streamable_http import streamable_http_client
