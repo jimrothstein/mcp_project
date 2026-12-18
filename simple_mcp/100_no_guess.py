@@ -1,3 +1,4 @@
+# with pytest, check server directly, no LLM/host
 import pytest
 from mcp import Client
 

@@ -6,7 +6,7 @@
 
 from mcp.server import MCPServer
 
-mcp = MCPServer("Demo")
+mcp = MCPServer("simple-mcp")
 
 
 @mcp.tool()
@@ -25,7 +25,3 @@ def greeting(name: str) -> str:
 def summarize(text: str) -> str:
     """Summarize a piece of text in one sentence."""
     return f"Summarize the following text in one sentence:\n\n{text}"
-
-
-if __name__ == "__main__":
-    mcp.run()
